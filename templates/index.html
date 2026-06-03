@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Ride Finder - DSA Project</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>City Ride Finder</h1>
+    <div class="header-info">Click two locations on map • Graph + Heap + Hash + Dijkstra</div>
+</div>
+
+<div class="container">
+
+    <div class="map-area">
+        <div class="map-wrapper">
+            <img id="mapBg" src="/static/city_map.png" alt="City Map" onerror="this.style.display='none';">
+            <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="hud">
+            <div class="hud-box">
+                <div class="hl">Pickup Location</div>
+                <div class="hv" id="hudStart"><span class="empty">Click a node</span></div>
+            </div>
+            <div class="hud-box">
+                <div class="hl">Dropoff Location</div>
+                <div class="hv" id="hudEnd"><span class="empty">Click a node</span></div>
+            </div>
+            <!-- NEW: Algorithm indicator in HUD -->
+            <div class="hud-box" id="hudAlgo">
+                <div class="hl">Algorithm</div>
+                <div class="hv" id="hudAlgoVal">Dijkstra</div>
+            </div>
+            <div class="hud-box" id="hudRiders" style="display:none;">
+                <div class="hl">Nearest Riders</div>
+                <div class="hv" id="hudRidersVal"></div>
+            </div>
+            <div class="hud-box" id="hudDist" style="display:none;">
+                <div class="hl">Total Distance</div>
+                <div class="hv" id="hudDistVal"></div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-title">Legend</div>
+            <div class="lg-item"><div class="lg-dot" style="background:#95a5a6;"></div>Location Node</div>
+            <div class="lg-item"><div class="lg-dot" style="background:#3498db;"></div>Pickup (Start)</div>
+            <div class="lg-item"><div class="lg-dot" style="background:#e74c3c;"></div>Dropoff (End)</div>
+            <div class="lg-item"><div class="lg-dot" style="background:#4caf50;"></div>Rider Available</div>
+            <div class="lg-item"><div class="lg-line" style="background:#3498db;"></div>Search Wave</div>
+            <div class="lg-item"><div class="lg-line" style="background:#4caf50;"></div>Rider Found</div>
+            <div class="lg-item"><div class="lg-line" style="background:#2c3e50;"></div>Shortest Path</div>
+        </div>
+
+        <div class="controls">
+            <!-- NEW: Algorithm selector dropdown -->
+            <div class="algo-selector">
+                <label for="algoSelect">Algorithm</label>
+                <select id="algoSelect" onchange="onAlgorithmChange()">
+                    <option value="dijkstra" selected>Dijkstra</option>
+                    <option value="bellman_ford">Bellman-Ford</option>
+                    <option value="floyd_warshall">Floyd-Warshall</option>
+                    <option value="astar">A* (A-Star)</option>
+                </select>
+            </div>
+            <!-- END NEW -->
+
+            <button class="cbtn find-riders" id="btnFindRiders" onclick="startFindRiders()" disabled>Find Riders</button>
+            <button class="cbtn shortest" id="btnShortest" onclick="startShortestPath()" disabled>Shortest Path</button>
+            <button class="cbtn" id="btnBFS" onclick="startBFS()" disabled>BFS</button>
+            <button class="cbtn" id="btnDFS" onclick="startDFS()" disabled>DFS</button>
+            <button class="cbtn viz" id="btnViz" onclick="toggleVisualization()">Visualization</button>
+            <button class="cbtn reset" onclick="resetAll()">Reset</button>
+            <div class="spd-box">
+                <label>Speed</label>
+                <input type="range" id="spd" min="50" max="1000" value="300" step="50">
+                <span id="spdV">300ms</span>
+            </div>
+        </div>
+
+        <div class="playback-bar">
+            <span class="playback-label">Playback</span>
+            <button class="pbtn" id="btnPrev" onclick="prevStep()" disabled title="Previous Step">⏮</button>
+            <button class="pbtn play" id="btnPlay" onclick="playAnim()" disabled title="Play">▶</button>
+            <button class="pbtn pause" id="btnPause" onclick="pauseAnim()" disabled title="Pause">⏸</button>
+            <button class="pbtn" id="btnNext" onclick="nextStep()" disabled title="Next Step">⏭</button>
+            <div class="step-info">
+                Step: <strong id="stepCurrent">0</strong> / <strong id="stepTotal">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="side">
+        <div class="tabs">
+            <button class="tab active" data-t="log" onclick="openTab('log')">Log</button>
+            <button class="tab" data-t="dist" onclick="openTab('dist')">Dist</button>
+            <button class="tab" data-t="rides" onclick="openTab('rides')">Rides</button>
+            <button class="tab heap-tab" data-t="heap" onclick="openTab('heap')">Visual</button>
+            <button class="tab" data-t="hash" onclick="openTab('hash')">Hash</button>
+        </div>
+        <div class="tpanel active" id="tp-log">
+            <div id="logBox">
+                <div class="empty-state">
+                    <p>👆 Click two nodes on the map to begin</p>
+                </div>
+            </div>
+        </div>
+        <div class="tpanel" id="tp-dist"><div id="distBox"></div></div>
+        <div class="tpanel" id="tp-rides"><div id="ridesBox"></div></div>
+        <div class="tpanel" id="tp-heap">
+            <div id="heapBox">
+                <div class="heap-empty">
+                    <p>🗂️ Heap visualization will appear here during Dijkstra execution</p>
+                </div>
+            </div>
+        </div>
+        <div class="tpanel" id="tp-hash"><div id="hashBox"></div></div>
+    </div>
+
+</div>
+
+<script src="/static/main.js"></script>
+</body>
+</html>
