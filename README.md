@@ -110,7 +110,7 @@ Traverses the graph by exploring as far as possible along each branch.
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/ride-finder.git
+git clone https://github.com/Pathak-Devesh/graph-algorithm-visualizer.git
 cd ride-finder
 ```
 
