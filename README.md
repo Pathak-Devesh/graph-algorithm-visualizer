@@ -1,8 +1,10 @@
-# Ride Finder: Graph Algorithm Visualizer and Ride Matching System
+# Graph Algorithm Visualizer and Ride Matching System
+
+A Flask-based graph algorithm visualizer and ride matching system implementing custom data structures and shortest path algorithms.
 
 ## Overview
 
-Ride Finder is a Flask-based web application that demonstrates the practical use of Data Structures and Algorithms in a ride-matching environment. The project models a city as a weighted graph and allows users to visualize graph traversal and shortest path algorithms while finding the nearest available rides.
+graph-algorithm-visualizer is a Flask-based web application that demonstrates the practical use of Data Structures and Algorithms in a ride-matching environment. The project models a city as a weighted graph and allows users to visualize graph traversal and shortest path algorithms while finding the nearest available rides.
 
 The application integrates multiple fundamental data structures and graph algorithms through an interactive web interface.
 
@@ -39,10 +41,20 @@ The application integrates multiple fundamental data structures and graph algori
 * Distance tracking
 * Rider location display
 
+## Demo
+
+The application allows users to:
+
+- Visualize graph traversal algorithms
+- Compute shortest paths between locations
+- Compare multiple pathfinding algorithms
+- Manage rider information using a custom hash table
+- Find the nearest available riders
+
 ## Project Structure
 
 ```text
-Ride-Finder/
+graph-algorithm-visualizer/
 │
 ├── app.py
 ├── requirements.txt
@@ -111,7 +123,7 @@ Traverses the graph by exploring as far as possible along each branch.
 
 ```bash
 git clone https://github.com/Pathak-Devesh/graph-algorithm-visualizer.git
-cd ride-finder
+cd graph-algorithm-visualizer
 ```
 
 ### Create Virtual Environment
@@ -152,15 +164,39 @@ Open:
 http://127.0.0.1:5000
 ```
 
+
 ## Screenshots
 
-Add screenshots of:
+### Home Page
 
-* Home Page
-* Dijkstra Visualization
-* A* Visualization
-* Ride Matching Results
-* Hash Table Statistics
+![Home Page](screenshots/home.png)
+
+The main interface displaying the city graph, available algorithms, and ride management features.
+
+### Dijkstra's Algorithm
+
+![Dijkstra](screenshots/dijkstra.png)
+
+Visualization of Dijkstra's shortest path algorithm with step-by-step execution.
+
+### Bellman-Ford Algorithm
+
+![Bellman-Ford](screenshots/bellman_ford.png)
+
+Demonstrates shortest path computation using the Bellman-Ford algorithm.
+
+### Floyd-Warshall Algorithm
+
+![Floyd-Warshall](screenshots/floyd_warshall.png)
+
+Visualization of all-pairs shortest path computation using the Floyd-Warshall algorithm.
+
+### A* Search Algorithm
+
+![A Star](screenshots/astar.png)
+
+Heuristic-based shortest path search using the A* algorithm.
+
 
 ## Learning Outcomes
 
@@ -185,6 +221,7 @@ This project demonstrates:
 * Database integration
 * Real-time route updates
 
+
 ## License
 
-This project is developed for educational and learning purposes.
+This project is intended for educational and learning purposes. Feel free to explore, modify, and learn from the implementation.
